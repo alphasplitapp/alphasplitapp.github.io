@@ -12,6 +12,7 @@ a { color: #0066cc; }
 .lead { font-size: 1.1em; color: #444; }
 .date { color: #6e6e73; }
 .footer { margin-top: 3em; color: #6e6e73; }
+.notice { font-size: 0.85em; color: #6e6e73; }
 .button {
   display: inline-block; padding: 10px 18px; border-radius: 10px;
   background: #0066cc; color: #fff; text-decoration: none; font-weight: 600;
@@ -21,7 +22,7 @@ pre { background: #f5f5f7; padding: 12px; border-radius: 8px; overflow-x: auto; 
 @media (prefers-color-scheme: dark) {
   body { color: #f5f5f7; background: #000; }
   a { color: #2997ff; }
-  .lead, .date, .footer { color: #a1a1a6; }
+  .lead, .date, .footer, .notice { color: #a1a1a6; }
   .button { background: #2997ff; color: #000; }
   pre { background: #1d1d1f; }
 }
