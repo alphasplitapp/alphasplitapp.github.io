@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaSplit Overlay Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">AlphaSplit</a></p>
+<h1>Overlay Tool</h1>
+<p class="lead">Add AlphaSplit's shot overlay to a whole session of videos on your computer:
+the running clock, each shot with its split, and the summary with the hit factor. Free, for
+Mac, Windows and Linux, and open source (MIT license).</p>
+
+<p><a class="button" href="https://github.com/alphasplitapp/alphasplitapp.github.io/releases/latest/download/AlphaSplit-Overlay-Tool.zip">Download the Overlay Tool (zip)</a></p>
+
+<p>On the iPhone, <strong>Share › Share with Overlay</strong> does the same for one video at a
+time. The tool is for many videos at once: it doesn't use the phone's battery or space, and your
+originals are never changed. Copies with the overlay go in a <em>With overlay</em> folder beside
+them.</p>
+
+<h2>1. Export the videos from the app</h2>
+<p>In AlphaSplit: <strong>Export › Videos…</strong> (AlphaSplit Pro), pick the days, then
+<strong>Copy to Folder…</strong> (iCloud Drive, a USB drive, a network share) or
+<strong>Share…</strong> (AirDrop to a Mac). Each video comes with a <code>.json</code> file of the
+same name, holding its shot times: keep the two together.</p>
+
+<h2>2. Install Python 3 (once)</h2>
+<ul>
+<li><strong>Windows</strong>: download it from <a href="https://www.python.org/downloads/">python.org</a>.
+In the installer, tick <em>Add python.exe to PATH</em>.</li>
+<li><strong>Mac</strong>: nothing to do. The first time you run the tool, macOS offers to install
+its command line developer tools, which include Python: click Install.</li>
+<li><strong>Linux</strong>: already installed on most distributions.</li>
+</ul>
+
+<h2>3. Get ffmpeg (once)</h2>
+<p>ffmpeg is the free program that does the video work. Put the <code>ffmpeg</code> file
+(<code>ffmpeg.exe</code> on Windows) in the tool's folder, next to <em>Read Me.txt</em>.</p>
+<ul>
+<li><strong>Windows</strong>: from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>, the
+<em>release essentials</em> zip. <code>ffmpeg.exe</code> is in its <code>bin</code> folder.</li>
+<li><strong>Mac</strong>: from <a href="https://ffmpeg.martin-riedl.de/">martin-riedl.de</a>, the
+release build for Apple Silicon or Intel (signed by its developer).</li>
+<li><strong>Linux</strong>: install your distribution's <code>ffmpeg</code> package instead, for
+example <code>sudo apt install ffmpeg</code>.</li>
+</ul>
+
+<h2>4. Run it</h2>
+<p>Unzip the download and double-click the launcher for your computer:</p>
+<ul>
+<li><strong>Windows</strong>: <em>Burn Overlay (Windows).bat</em>. You can also drop the
+videos' folder on it.</li>
+<li><strong>Mac</strong>: <em>Burn Overlay (Mac).command</em></li>
+<li><strong>Linux</strong>: <em>Burn Overlay (Linux).sh</em></li>
+</ul>
+<p>A window asks for the folder: drag the folder of videos into the window and press Return.
+Each video takes a few seconds. When it's done, open the <em>With overlay</em> folder beside your
+videos.</p>
+
+<h2>The first time: security warnings</h2>
+<p>The launchers are small scripts, not signed apps, so your computer asks before running them
+the first time.</p>
+<h3>Mac</h3>
+<ol>
+<li>Double-click <em>Burn Overlay (Mac).command</em>. macOS says it can't verify it: click
+<strong>Done</strong>.</li>
+<li>Open <strong>System Settings › Privacy &amp; Security</strong> and scroll down to the message
+about <em>Burn Overlay (Mac).command</em>.</li>
+<li>Click <strong>Open Anyway</strong>, enter your password, then <strong>Open</strong>. From
+then on, a double-click is enough.</li>
+</ol>
+<h3>Windows</h3>
+<ul>
+<li>If <em>Windows protected your PC</em> appears, click <strong>More info</strong>, then
+<strong>Run anyway</strong>. If a <em>Security Warning</em> asks whether to run the file, click
+<strong>Run</strong>.</li>
+<li>To skip these, before unzipping: right-click the zip, <strong>Properties</strong>, tick
+<strong>Unblock</strong>, OK.</li>
+</ul>
+<h3>Linux</h3>
+<p>If double-clicking opens the script as text, allow it to run as a program in the file's
+Properties, or run <code>./"Burn Overlay (Linux).sh"</code> in a terminal.</p>
+
+<h2>If something goes wrong</h2>
+<ul>
+<li><strong>"ffmpeg not found"</strong>: the ffmpeg file isn't next to the launcher. Check its
+name: <code>ffmpeg</code> (Mac, Linux) or <code>ffmpeg.exe</code> (Windows).</li>
+<li><strong>"Python 3 is needed"</strong> (Windows): reinstall Python with <em>Add python.exe to
+PATH</em> ticked.</li>
+<li><strong>A video is skipped</strong>: its <code>.json</code> file is missing or renamed. Export
+the video again from the app.</li>
+<li>Anything else: email <a href="mailto:alphasplitapp@gmail.com">alphasplitapp@gmail.com</a> with
+what the window says.</li>
+</ul>
+
+<h2>From a terminal</h2>
+<pre><code>python3 burn_overlay.py "/path/to/videos"     # py -3 on Windows</code></pre>
+<p><code>--out</code> chooses where the results go, <code>--encoder videotoolbox</code> uses a
+Mac's hardware encoder, <code>--watermark</code> adds "Made with AlphaSplit", and
+<code>--help</code> lists the rest.</p>
+
+<p class="footer"><a href="index.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
+</main>
+</body>
+</html>
