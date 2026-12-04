@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaSplit Video JSON Format</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">AlphaSplit</a></p>
+<h1>Video JSON format</h1>
+<p class="date">Format version 1</p>
+<p class="lead">Every video exported from AlphaSplit (<strong>Export › Videos…</strong>) comes with a
+<code>.json</code> file of the same name holding the string's shots and score. The
+<a href="overlay.html">Overlay Tool</a> reads it, and you're free to read or write it in your own
+tools, such as video editors, spreadsheets or databases.</p>
+
+<h2>The file</h2>
+<p><code>2026-12-03 10.00.00 Bill Drill 1.79s.mov</code> comes with
+<code>2026-12-03 10.00.00 Bill Drill 1.79s.json</code>: a JSON object in UTF-8. A field with no
+value is left out, not <code>null</code>. Times are whole milliseconds.</p>
+
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>formatVersion</code></td><td>integer</td><td>The format's version, currently
+<code>1</code>. Files exported before it existed don't have it: read those as <code>1</code>.</td></tr>
+<tr><td><code>app</code></td><td>string</td><td><code>"AlphaSplit"</code></td></tr>
+<tr><td><code>timer</code></td><td>string</td><td>The timer's Bluetooth name</td></tr>
+<tr><td><code>start</code></td><td>string</td><td>Date and time of the start beep, ISO 8601 with
+the phone's UTC offset, for example <code>2026-12-03T10:00:00-08:00</code></td></tr>
+<tr><td><code>drill</code></td><td>string</td><td>The drill's name; may be empty</td></tr>
+<tr><td><code>note</code></td><td>string</td><td>Free notes; may be empty</td></tr>
+<tr><td><code>powerFactor</code></td><td>string</td><td><code>"Major"</code> or
+<code>"Minor"</code></td></tr>
+<tr><td><code>beepInVideoMs</code></td><td>integer, optional</td><td>Where the beep is in the
+video, from its first frame (the video starts a few seconds before the beep). Missing when
+unknown.</td></tr>
+<tr><td><code>shots</code></td><td>array</td><td>The shots in order, each with
+<code>number</code> (from 1), <code>timeMs</code> (since the beep), <code>splitMs</code> (since
+the previous shot; missing on the first) and <code>tag</code> (<code>"A"</code>,
+<code>"C"</code>, <code>"D"</code>, <code>"NS"</code> or <code>"M"</code>; missing when the shot
+isn't tagged). May be empty.</td></tr>
+<tr><td><code>alphas</code>, <code>charlies</code>, <code>deltas</code>, <code>noShoots</code>,
+<code>mikes</code></td><td>integer</td><td>Hit counts. They are the score: shot tags are optional
+and never change them.</td></tr>
+<tr><td><code>procedurals</code></td><td>integer</td><td>Additional and procedural penalties
+(−10 each, like Mikes and no-shoots)</td></tr>
+<tr><td><code>hitFactor</code></td><td>number, optional</td><td>The hit factor as the app shows
+it, with two decimals. Missing when the string isn't scored or the counts don't add up.</td></tr>
+</tbody>
+</table>
+
+<h2>Example</h2>
+<pre><code>{
+  "alphas": 6, "app": "AlphaSplit", "beepInVideoMs": 5082,
+  "charlies": 0, "deltas": 0, "drill": "Bill Drill",
+  "formatVersion": 1, "hitFactor": 16.76, "mikes": 0,
+  "noShoots": 0, "note": "7 yards, one target.",
+  "powerFactor": "Minor", "procedurals": 0,
+  "shots": [
+    { "number": 1, "tag": "A", "timeMs": 830 },
+    { "number": 2, "splitMs": 190, "tag": "A", "timeMs": 1020 },
+    { "number": 3, "splitMs": 190, "tag": "A", "timeMs": 1210 },
+    { "number": 4, "splitMs": 190, "tag": "A", "timeMs": 1400 },
+    { "number": 5, "splitMs": 200, "tag": "A", "timeMs": 1600 },
+    { "number": 6, "splitMs": 190, "tag": "A", "timeMs": 1790 }
+  ],
+  "start": "2026-12-03T10:00:00-08:00", "timer": "PT Link XYZ"
+}</code></pre>
+<p>A shot fired 1.79 s after the beep is at 5.082 + 1.790 = 6.872 s in the video.</p>
+
+<h2>Versions</h2>
+<p><code>formatVersion</code> goes up only for a change that would break a program reading the
+file: a field removed or renamed, or a change of meaning or unit. New fields can appear in any
+version, so ignore the fields you don't know. If a file's version is higher than the one your
+program was written for, it's safest to skip the file and say so.</p>
+
+<p class="footer"><a href="index.html">Support</a> · <a href="overlay.html">Overlay Tool</a> ·
+<a href="privacy.html">Privacy Policy</a></p>
+</main>
+</body>
+</html>
