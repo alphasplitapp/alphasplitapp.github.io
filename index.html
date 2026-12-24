@@ -3,51 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlphaSplit Support</title>
-<link rel="stylesheet" href="style.css">
+<title>AlphaSplit: every shot filmed and scored</title>
+<meta name="description" content="AlphaSplit is an iPhone app that films, times and scores your practical shooting practice with the Competition Electronics ProTimer BT shot timer.">
+<meta name="apple-itunes-app" content="app-id=6845100167">
+<meta name="theme-color" content="#11254A">
+<link rel="canonical" href="https://alphasplit.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alphasplit.app/">
+<meta property="og:title" content="AlphaSplit: every shot filmed and scored">
+<meta property="og:description" content="AlphaSplit is an iPhone app that films, times and scores your practical shooting practice with the Competition Electronics ProTimer BT shot timer.">
+<meta property="og:image" content="https://alphasplit.app/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+<header class="hero">
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="/"><svg viewBox="150 180 724 664" aria-hidden="true"><polygon points="172,824 420,200 490,200 490,401 322,824" fill="#fff"/><polygon points="852,824 604,200 534,200 534,401 702,824" fill="#FFC52E"/><circle cx="446" cy="740" r="56" fill="#fff"/><circle cx="578" cy="740" r="56" fill="#FFC52E"/></svg>AlphaSplit</a>
+<a href="#support">Support</a>
+<a href="overlay.html">Overlay Tool</a>
+</nav>
+<h1>Every shot filmed and scored</h1>
+<div class="lead-row">
+<div>
+<p class="intro">AlphaSplit connects your iPhone to your shot timer. The camera starts with the beep,
+and the times, splits, score and video of each string stay together.</p>
+<p class="get"><a class="badge" href="https://apps.apple.com/us/app/id6845100167"><img src="app-store-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
+<span>Free, for iPhone with iOS 17 or later</span></p>
+</div>
+<figure class="qr"><img src="app-store-qr.png" alt="QR code for AlphaSplit on the App Store" width="132" height="132">
+<figcaption>Scan with your iPhone</figcaption></figure>
+</div>
+</div>
+
+<section class="string wrap" aria-labelledby="string-title">
+<div class="string-head">
+<h2 id="string-title">A Bill Drill, all alphas</h2>
+<button type="button" id="run">Run it in real time</button>
+</div>
+<div class="line">
+<span class="beep">Beep</span>
+<ol id="shots" aria-label="Shot times in seconds, with the split from the previous shot">
+<li data-t="0.83"><span class="shot" style="left:41.50%"><b>0.83</b></span></li>
+<li data-t="1.02"><span class="shot" style="left:51.00%"><b>1.02</b></span><span class="split" style="left:46.25%">0.19</span></li>
+<li data-t="1.21"><span class="shot" style="left:60.50%"><b>1.21</b></span><span class="split" style="left:55.75%">0.19</span></li>
+<li data-t="1.4"><span class="shot" style="left:70.00%"><b>1.40</b></span><span class="split" style="left:65.25%">0.19</span></li>
+<li data-t="1.6"><span class="shot" style="left:80.00%"><b>1.60</b></span><span class="split" style="left:75.00%">0.20</span></li>
+<li data-t="1.79"><span class="shot" style="left:89.50%"><b>1.79</b></span><span class="split" style="left:84.75%">0.19</span></li>
+</ol>
+</div>
+<dl class="result">
+<div><dt>Time</dt><dd id="clock">1.79</dd></div>
+<div><dt>First shot</dt><dd id="first">0.83</dd></div>
+<div><dt>Best split</dt><dd id="best">0.19</dd></div>
+<div><dt>Hit factor</dt><dd id="hf">16.76</dd></div>
+</dl>
+</section>
+</header>
+
 <main>
-<h1>AlphaSplit</h1>
-<p class="lead">Shot timer companion for iPhone: every string's times, splits, scores, photos and
-video in one place. Works with the
-<a href="https://competitionelectronics.com/products/protimer-bt">Competition Electronics ProTimer BT</a>.</p>
+<section class="wrap" aria-labelledby="how">
+<h2 id="how">What it does on the range</h2>
+<dl class="steps">
+<div><dt>Before the beep</dt>
+<dd>Open the camera and press start on the timer. AlphaSplit keeps the last few seconds in memory,
+so the video begins a moment before the beep and your draw is never cut.</dd></div>
+<div><dt>When the string ends</dt>
+<dd>The video stops by itself. The app reads out your shot count, time, first shot and best split,
+so you can stay on the line without looking at the phone.</dd></div>
+<div><dt>At the target</dt>
+<dd>Enter your hits by hand, call them out (&ldquo;two alphas, one charlie&rdquo;) or take a photo of
+the target. The hit factor updates as you go.</dd></div>
+<div><dt>Back home</dt>
+<dd>Step through the video frame by frame, or share it with the clock, splits and hit factor on
+screen. Search your strings by drill, and export them as a spreadsheet or a PDF report.</dd></div>
+</dl>
+<p class="aside">Left the phone in the bag? The timer keeps its last 50 strings, and AlphaSplit reads them the
+next time it connects.</p>
+</section>
 
-<p>AlphaSplit is an independent app. It is not a Competition Electronics app: it is not made,
-endorsed or supported by Competition Electronics, and AlphaSplit has no relationship with
-Competition Electronics. For help with the timer itself, contact Competition Electronics.</p>
+<!-- SCREENSHOTS: put the images in the repo, fix the names and alt text, then remove this line and the one marked END.
+<section class="wrap shots" aria-label="Screenshots">
+<img src="screen-1.png" alt="List of strings with their shot times" width="1290" height="2796" loading="lazy">
+<img src="screen-2.png" alt="A video with the shot overlay" width="1290" height="2796" loading="lazy">
+<img src="screen-3.png" alt="Scoring a string" width="1290" height="2796" loading="lazy">
+</section>
+END SCREENSHOTS -->
 
-<h2>Contact</h2>
+<section class="wrap two" aria-label="Timer and price">
+<div>
+<h2>Which timer you need</h2>
+<p>AlphaSplit works with the
+<a href="https://competitionelectronics.com/products/protimer-bt">Competition Electronics ProTimer BT</a>,
+the timer's Bluetooth model. No timer yet? Tap <strong>Try the Demo</strong> on the first screen to
+look around with sample strings.</p>
+</div>
+<div>
+<h2>What it costs</h2>
+<p><strong>Free:</strong> times and splits, scoring by hand or voice, hit factor, drill names and
+notes, the spoken readback, and two videos with the overlay.</p>
+<p><strong>Pro, $14.99 once:</strong> unlimited video, slow motion, the overlay without the
+&ldquo;Made with AlphaSplit&rdquo; mark, photos, exports, and changing the timer's settings from the
+phone. No subscription, and Family Sharing is included.</p>
+</div>
+</section>
+
+<section class="wrap" aria-labelledby="private">
+<h2 id="private">Your practice stays on your iPhone</h2>
+<p>There is no account, no advertising and no tracking. Nothing leaves the phone unless you share or
+export it. The details are in the <a href="privacy.html">privacy policy</a>.</p>
+</section>
+
+<section class="support" id="support" aria-labelledby="support-title">
+<div class="wrap">
+<h2 id="support-title">Support</h2>
 <p>Email <a href="mailto:alphasplitapp@gmail.com">alphasplitapp@gmail.com</a>. The quickest way is
 <strong>Settings › Support › Contact Support</strong> in the app: it attaches the app's log, which
-usually shows what went wrong.</p>
-
-<h2>Common questions</h2>
-
-<h3>The app doesn't find my timer</h3>
+usually shows what went wrong. For help with the timer itself, contact Competition Electronics.</p>
+<div class="faq">
+<details id="the-app-doesnt-find-my-timer">
+<summary>The app doesn't find my timer</summary>
 <p>Turn the timer on and keep it within a few meters. Check that Bluetooth is on and that AlphaSplit
 is allowed to use it (iPhone Settings › AlphaSplit › Bluetooth). AlphaSplit works only
 with the ProTimer BT, the timer's Bluetooth model. If the timer is connected to another phone or
 app, disconnect it there first.</p>
-
-<h3>Strings I shot without the app are missing</h3>
+</details>
+<details id="strings-i-shot-without-the-app-are-missing">
+<summary>Strings I shot without the app are missing</summary>
 <p>Open the app with the timer on: it reads the strings stored on the timer since the last
 connection. The timer keeps its last 50 strings, so connect at least that often.</p>
-
-<h3>Should I leave the timer's Bluetooth on?</h3>
+</details>
+<details id="should-i-leave-the-timers-bluetooth-on">
+<summary>Should I leave the timer's Bluetooth on?</summary>
 <p>AlphaSplit's live features need it: the spoken readback after each string, and the camera
 starting at the beep. Bluetooth uses more of the timer's battery, which is why Competition
 Electronics suggests turning it off when you don't need it. If you turn it off, nothing is lost:
 the next time the app connects, it reads the strings stored on the timer (up to the last 50). If
 you keep it on, carry a spare battery. Some shooters use high-capacity rechargeable 9&nbsp;V
 batteries; check the timer's manual for the batteries it supports.</p>
-
-<h3>How does scoring work?</h3>
+</details>
+<details id="how-does-scoring-work">
+<summary>How does scoring work?</summary>
 <p>Open a string and enter the number of A, C, D, no-shoots and Mikes with − and +. The hit factor
 updates as you go. You can also say which shots were which with the Shots menu next to each score,
 but that's optional. Rest are A fills the remaining shots with A.</p>
-
-<h3>Scoring by voice doesn't work</h3>
+</details>
+<details id="scoring-by-voice-doesnt-work">
+<summary>Scoring by voice doesn't work</summary>
 <p>Tap the mic next to Scoring, call your hits target by target (&ldquo;alpha charlie&rdquo;,
 &ldquo;two alphas&rdquo;, &ldquo;delta mike&rdquo;), then tap stop: the hits are added to the counts.
 Speech is recognized on your iPhone and the recording is deleted right after. If the app says
@@ -55,39 +161,83 @@ voice scoring needs Siri and Dictation, turn on Siri (<strong>Press Side Button 
 is enough; it doesn't have to listen for &ldquo;Siri&rdquo;) and <strong>Settings › General ›
 Keyboard › Enable Dictation</strong>. Older iOS versions, like iOS&nbsp;18, need both for speech
 recognized on the iPhone.</p>
-
-<h3>Can I change the timer's settings from the phone?</h3>
+</details>
+<details id="can-i-change-the-timers-settings-from-the-phone">
+<summary>Can I change the timer's settings from the phone?</summary>
 <p>Yes, with Pro: <strong>Settings › Timer Settings</strong> shows the start delay, par times,
 sensitivity, dead time, volume and the rest while the timer is connected. Each change is sent to the
 timer and checked. To switch between setups, like Practice and Match, tap <strong>Save Current
 Settings as Set…</strong> and name it; tap a set later to put it back on the timer. Long-press a set to
 rename, update or delete it.</p>
-
-<h3>The video starts before the beep</h3>
+</details>
+<details id="the-video-starts-before-the-beep">
+<summary>The video starts before the beep</summary>
 <p>That's on purpose: with the camera screen open, the app keeps the last few seconds in memory and
 starts the video a moment before the beep, so the draw is never cut.</p>
-
-<h3>Where are my videos and how do I free space?</h3>
+</details>
+<details id="where-are-my-videos-and-how-do-i-free-space">
+<summary>Where are my videos and how do I free space?</summary>
 <p>Videos stay in the app. To copy them to a computer, a drive or iCloud Drive, use
 <strong>Export › Videos…</strong>. To free space, use <strong>Settings › Storage › Remove
 Videos…</strong>; shot times and scores are kept.</p>
-
-<h3>Can I add the overlay to many videos at once?</h3>
+</details>
+<details id="can-i-add-the-overlay-to-many-videos-at-once">
+<summary>Can I add the overlay to many videos at once?</summary>
 <p>Yes, on a computer: export the videos with <strong>Export › Videos…</strong>, then run the free
 <a href="overlay.html">Overlay Tool</a> (Mac, Windows, Linux) on the folder.</p>
-
-<h3>I bought Pro on another iPhone</h3>
+</details>
+<details id="i-bought-pro-on-another-iphone">
+<summary>I bought Pro on another iPhone</summary>
 <p>Use <strong>Settings › Restore Purchases</strong> while signed in to the same Apple Account.
 Pro is a one-time purchase, shared with your Family Sharing group.</p>
-
-<h3>Can I try it without a timer?</h3>
+</details>
+<details id="can-i-try-it-without-a-timer">
+<summary>Can I try it without a timer?</summary>
 <p>Yes: tap <strong>Try the Demo</strong> on the first screen, or turn on Demo Mode in Settings.
 The samples have every Pro feature, and your own strings are never touched.</p>
-
-<p class="footer"><a href="overlay.html">Overlay Tool</a> · <a href="privacy.html">Privacy Policy</a></p>
-<p class="notice">Competition Electronics and ProTimer are names of Competition Electronics and may
-be its trademarks. They are used here only to say which timer AlphaSplit works with. AlphaSplit is
-not affiliated with, endorsed by or sponsored by Competition Electronics.</p>
+</details>
+</div>
+</div>
+</section>
 </main>
+
+<footer class="wrap">
+<p><a href="https://apps.apple.com/us/app/id6845100167">App Store</a> <a href="overlay.html">Overlay Tool</a> <a href="privacy.html">Privacy Policy</a></p>
+<p class="notice">AlphaSplit is an independent app. Competition Electronics and ProTimer are names of
+Competition Electronics and may be its trademarks. They are used here only to say which timer
+AlphaSplit works with. AlphaSplit is not affiliated with, endorsed by or sponsored by Competition
+Electronics.</p>
+<p class="notice">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the
+U.S. and other countries.</p>
+</footer>
+<script>
+(function () {
+  var run = document.getElementById('run'), items = [].slice.call(document.querySelectorAll('#shots li'));
+  var out = {}; ['clock', 'first', 'best', 'hf'].forEach(function (k) {
+    var el = document.getElementById(k); out[k] = { el: el, end: el.textContent };
+  });
+  var times = items.map(function (li) { return +li.dataset.t; }), last = times[times.length - 1];
+  var list = document.getElementById('shots');
+  run.addEventListener('click', function () {
+    var t0 = performance.now(); run.disabled = true;
+    items.forEach(function (li) { li.classList.add('wait'); });
+    ['first', 'best', 'hf'].forEach(function (k) { out[k].el.textContent = '\u2013'; });
+    (function tick(now) {
+      var t = Math.max(0, (now - t0) / 1000);
+      items.forEach(function (li, i) { if (t >= times[i]) li.classList.remove('wait'); });
+      if (t >= times[0]) out.first.el.textContent = out.first.end;
+      list.style.setProperty('--at', Math.min(t, last) * 50 + '%');
+      if (t < last) { out.clock.el.textContent = t.toFixed(2); requestAnimationFrame(tick); return; }
+      Object.keys(out).forEach(function (k) { out[k].el.textContent = out[k].end; });
+      run.disabled = false; run.textContent = 'Run it again';
+    })(t0);
+  });
+  function openTarget() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  }
+  addEventListener('hashchange', openTarget); openTarget();
+})();
+</script>
 </body>
 </html>
