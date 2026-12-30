@@ -31,6 +31,7 @@ nav a:hover { text-decoration: underline; }
 .brand svg { width: 32px; height: 30px; }
 h1 { font-size: clamp(2.6rem, 8.2vw, 5.6rem); line-height: .98; font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; max-width: 11.5em; margin-top: clamp(32px, 6vw, 72px); }
 .intro { font-size: 1.25rem; line-height: 1.5; max-width: 40em; margin-top: 1.2em; color: #d9e1f1; }
+.motto { color: #fff; font-weight: 700; text-wrap: balance; }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 1.6em; color: #d9e1f1; }
 .badge, .badge img { display: block; }
 .lead-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
